@@ -41,8 +41,28 @@
 
 	※displayMenu => false に設定すると<button>及び<ul>タグは出力しない。（<li>タグのみ出力）
 
+##### Controllerでの受け取り
+
+	if (isset($this->params['named']['category_id'])) {
+		$conditions['FaqQuestion.category_id'] = $this->params['named']['category_id'];
+	}
+
+
 ### <u>コンテンツ登録時のカテゴリーの設定</u>
 
+#### 利用方法
+
+##### Componentの設定
+
+	public $components = array(
+		'Categories.Categories',
+	);
+
+##### Viewの設定
+
+	<?php echo $this->Category->select('FaqQuestion.category_id', array('empty' => true)); ?>
 
 
 ### <u>ブロック削除時にカテゴリー削除</u>
+
+後で記述
